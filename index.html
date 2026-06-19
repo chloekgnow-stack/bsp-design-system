@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSP Design System — Claude Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   BSP × CLAUDE DESIGN SYSTEM
+   Blackburn Speech & Paediatric Therapy
+   Design language: BSP brand inside Claude's clean aesthetic
+   ============================================================ */
+
+/* ─── DESIGN TOKENS ─────────────────────────────────────── */
+:root {
+
+  /* ══ LOGO COLOURS — extracted from BSPT-Just-Logo-no-bg.png ══
+     These are the true BSP brand identity colours.
+     Use for hero sections, primary CTAs, and logo lockups.      */
+  --bsp-navy:        #000053;   /* Logo navy — bird + text */
+  --bsp-navy-mid:    #1A1A7A;   /* Lighter navy for hover states */
+  --bsp-navy-light:  #E8E8F5;   /* Navy tint — backgrounds */
+  --bsp-navy-pale:   #F2F2FA;   /* Soft navy wash */
+
+  --bsp-coral:       #FF9B90;   /* Logo coral — speech bubble */
+  --bsp-coral-dark:  #E8705F;   /* Hover / pressed */
+  --bsp-coral-light: #FFE0DC;   /* Tint — backgrounds */
+  --bsp-coral-pale:  #FFF4F3;   /* Soft coral wash */
+
+  /* ══ WEB ACCENT COLOURS — from BSP Elementor kit ══
+     Use for web UI elements, badges, and supporting content.    */
+  --bsp-blue:       #6EC1E4;   /* Website accent — sky blue */
+  --bsp-blue-dark:  #3A96C0;
+  --bsp-blue-light: #D9F0FA;
+  --bsp-blue-pale:  #EFF8FD;
+
+  --bsp-green:      #61CE70;   /* Growth / success */
+  --bsp-green-dark: #3DAF4E;
+  --bsp-green-light:#DFFAE3;
+  --bsp-green-pale: #F0FAF2;
+
+  --bsp-peach:      #FFBC7D;   /* Warmth / CTA */
+  --bsp-peach-dark: #E8982F;
+  --bsp-peach-light:#FFF0DC;
+  --bsp-peach-pale: #FFF8EE;
+
+  /* ══ NEUTRALS — Claude's warm off-white system ══            */
+  --bsp-charcoal:   var(--bsp-navy);  /* Headings now use logo navy */
+  --bsp-slate:      #54595F;          /* Body text */
+  --bsp-muted:      #7A7A7A;          /* Secondary text */
+  --bsp-border:     #E8E8E8;
+  --bsp-surface:    #F7F8FA;
+  --bsp-bg:         #FAFAF8;          /* Claude warm white */
+  --bsp-white:      #FFFFFF;
+
+  /* ══ SEMANTIC COLOURS ══
+     Primary = logo navy. CTA = logo coral.                      */
+  --color-primary:       var(--bsp-navy);
+  --color-primary-hover: var(--bsp-navy-mid);
+  --color-cta:           var(--bsp-coral);
+  --color-cta-hover:     var(--bsp-coral-dark);
+  --color-success:       var(--bsp-green);
+  --color-warning:       var(--bsp-peach);
+  --color-text:          var(--bsp-slate);
+  --color-text-strong:   var(--bsp-navy);
+  --color-text-muted:    var(--bsp-muted);
+  --color-bg:            var(--bsp-bg);
+  --color-surface:       var(--bsp-surface);
+  --color-border:        var(--bsp-border);
+
+  /* Typography */
+  --font-heading: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --font-body:    'DM Sans', 'Inter', system-ui, sans-serif;
+
+  --text-xs:   0.75rem;   /* 12px */
+  --text-sm:   0.875rem;  /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-md:   1.125rem;  /* 18px */
+  --text-lg:   1.25rem;   /* 20px */
+  --text-xl:   1.5rem;    /* 24px */
+  --text-2xl:  1.875rem;  /* 30px */
+  --text-3xl:  2.25rem;   /* 36px */
+  --text-4xl:  3rem;      /* 48px */
+
+  --leading-tight:  1.25;
+  --leading-snug:   1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed:1.65;
+
+  /* Spacing */
+  --space-1:  0.25rem;  /* 4px */
+  --space-2:  0.5rem;   /* 8px */
+  --space-3:  0.75rem;  /* 12px */
+  --space-4:  1rem;     /* 16px */
+  --space-5:  1.25rem;  /* 20px */
+  --space-6:  1.5rem;   /* 24px */
+  --space-8:  2rem;     /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+
+  /* Radii */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* Shadows — Claude's soft, layered shadows */
+  --shadow-xs:  0 1px 2px rgba(45,49,66,0.06);
+  --shadow-sm:  0 2px 6px rgba(45,49,66,0.08), 0 1px 2px rgba(45,49,66,0.04);
+  --shadow-md:  0 4px 16px rgba(45,49,66,0.10), 0 2px 4px rgba(45,49,66,0.04);
+  --shadow-lg:  0 8px 32px rgba(45,49,66,0.12), 0 4px 8px rgba(45,49,66,0.06);
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow:   300ms ease;
+
+  /* Layout */
+  --container-max: 1200px;
+  --sidebar-width: 240px;
+}
+
+/* ─── RESET & BASE ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  color: var(--color-text-strong);
+}
+
+a { color: var(--bsp-blue-dark); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+img { max-width: 100%; display: block; }
+
+/* ─── LAYOUT ─────────────────────────────────────────────── */
+.ds-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+}
+
+.ds-sidebar {
+  background: var(--bsp-white);
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-8) var(--space-6);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.ds-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ds-sidebar-logo {
+  width: 36px;
+  height: 36px;
+  background: var(--bsp-navy);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: white;
+  letter-spacing: -0.5px;
+}
+
+.ds-sidebar-name {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-strong);
+  line-height: 1.2;
+}
+
+.ds-sidebar-sub {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.ds-nav-section {
+  margin-bottom: var(--space-6);
+}
+
+.ds-nav-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.ds-nav-link {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  transition: background var(--transition-fast), color var(--transition-fast);
+  margin-bottom: 2px;
+}
+
+.ds-nav-link:hover {
+  background: var(--bsp-coral-pale);
+  color: var(--bsp-navy);
+  text-decoration: none;
+}
+
+.ds-nav-link.active {
+  background: var(--bsp-coral-pale);
+  color: var(--bsp-navy);
+  font-weight: 500;
+}
+
+.ds-main {
+  padding: var(--space-12) var(--space-16);
+  max-width: 960px;
+}
+
+/* ─── SECTION HEADERS ────────────────────────────────────── */
+.ds-section {
+  margin-bottom: var(--space-16);
+  scroll-margin-top: var(--space-8);
+}
+
+.ds-section-header {
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ds-section-tag {
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bsp-blue-dark);
+  background: var(--bsp-blue-pale);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-3);
+}
+
+.ds-section-title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--color-text-strong);
+  margin-bottom: var(--space-2);
+}
+
+.ds-section-desc {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  max-width: 60ch;
+}
+
+/* Token display grids */
+.ds-token-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.ds-color-chip {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.ds-color-swatch {
+  height: 64px;
+  width: 100%;
+}
+
+.ds-color-info {
+  background: var(--bsp-white);
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.ds-color-name {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-strong);
+  margin-bottom: 2px;
+}
+
+.ds-color-hex {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-family: monospace;
+}
+
+/* ─── COMPONENT PREVIEW WRAPPER ──────────────────────────── */
+.ds-preview {
+  background: var(--bsp-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--space-6);
+}
+
+.ds-preview-canvas {
+  padding: var(--space-10);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.ds-preview-canvas.column { flex-direction: column; }
+.ds-preview-canvas.bg-surface { background: var(--color-surface); }
+.ds-preview-canvas.bg-blue { background: var(--bsp-blue-pale); }
+
+.ds-preview-code {
+  background: var(--bsp-charcoal);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: var(--space-5) var(--space-6);
+  overflow-x: auto;
+}
+
+.ds-preview-code code {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: var(--text-xs);
+  color: #A8D5F5;
+  line-height: 1.7;
+  white-space: pre;
+}
+
+/* ─── TYPOGRAPHY SPECIMENS ───────────────────────────────── */
+.ds-type-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-6);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ds-type-label {
+  width: 80px;
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-family: monospace;
+}
+
+.ds-type-meta {
+  width: 120px;
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* ─── SPACING SPECIMENS ───────────────────────────────────── */
+.ds-space-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-3);
+}
+
+.ds-space-bar {
+  background: var(--bsp-blue);
+  height: 20px;
+  border-radius: var(--radius-sm);
+  opacity: 0.7;
+}
+
+.ds-space-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-family: monospace;
+  width: 90px;
+  flex-shrink: 0;
+}
+
+/* ─── BUTTONS ─────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  line-height: 1;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:hover { text-decoration: none; }
+
+/* Sizes */
+.btn-sm  { padding: var(--space-2) var(--space-4);  font-size: var(--text-xs); }
+.btn-md  { padding: var(--space-3) var(--space-6);  font-size: var(--text-sm); }
+.btn-lg  { padding: var(--space-4) var(--space-8);  font-size: var(--text-base); }
+.btn-xl  { padding: var(--space-5) var(--space-10); font-size: var(--text-md); }
+
+/* Primary — Logo Navy */
+.btn-primary {
+  background: var(--bsp-navy);
+  color: var(--bsp-white);
+  border-color: var(--bsp-navy);
+  box-shadow: 0 2px 6px rgba(0,0,83,0.25);
+}
+.btn-primary:hover {
+  background: var(--bsp-navy-mid);
+  border-color: var(--bsp-navy-mid);
+  box-shadow: 0 4px 12px rgba(0,0,83,0.35);
+  transform: translateY(-1px);
+}
+
+/* Secondary — outlined navy */
+.btn-secondary {
+  background: var(--bsp-white);
+  color: var(--bsp-navy);
+  border-color: var(--bsp-navy);
+}
+.btn-secondary:hover {
+  background: var(--bsp-navy-pale);
+  transform: translateY(-1px);
+}
+
+/* Ghost */
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+.btn-ghost:hover {
+  background: var(--color-surface);
+  border-color: var(--bsp-muted);
+}
+
+/* CTA — Logo Coral (primary conversion action) */
+.btn-cta {
+  background: var(--bsp-coral);
+  color: var(--bsp-navy);
+  border-color: var(--bsp-coral);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(255,155,144,0.4);
+}
+.btn-cta:hover {
+  background: var(--bsp-coral-dark);
+  border-color: var(--bsp-coral-dark);
+  color: white;
+  box-shadow: 0 4px 14px rgba(255,155,144,0.5);
+  transform: translateY(-1px);
+}
+
+/* Success — Green */
+.btn-success {
+  background: var(--bsp-green);
+  color: white;
+  border-color: var(--bsp-green);
+}
+.btn-success:hover {
+  background: var(--bsp-green-dark);
+  border-color: var(--bsp-green-dark);
+  transform: translateY(-1px);
+}
+
+/* Danger */
+.btn-danger {
+  background: #FF6B6B;
+  color: white;
+  border-color: #FF6B6B;
+}
+.btn-danger:hover {
+  background: #E53E3E;
+  border-color: #E53E3E;
+}
+
+/* Disabled */
+.btn:disabled, .btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+  pointer-events: none;
+}
+
+/* Icon button */
+.btn-icon {
+  padding: var(--space-2);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+}
+
+/* ─── BADGES ──────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  padding: 3px var(--space-3);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.badge-navy    { background: var(--bsp-navy-light);  color: var(--bsp-navy);       }
+.badge-coral   { background: var(--bsp-coral-light); color: var(--bsp-coral-dark); }
+.badge-blue    { background: var(--bsp-blue-light);  color: var(--bsp-blue-dark);  }
+.badge-green   { background: var(--bsp-green-light); color: var(--bsp-green-dark); }
+.badge-peach   { background: var(--bsp-peach-light); color: #B35F00;               }
+.badge-neutral { background: var(--color-surface);   color: var(--color-text);     border: 1px solid var(--color-border); }
+.badge-charcoal{ background: var(--bsp-navy);        color: white;                 }
+
+/* Dot indicator */
+.badge-dot::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+/* ─── CARDS ───────────────────────────────────────────────── */
+.card {
+  background: var(--bsp-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.card-body { padding: var(--space-6); }
+.card-header {
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-footer {
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text-strong);
+  margin-bottom: var(--space-2);
+}
+
+.card-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+}
+
+/* Service card variant */
+.card-service {
+  border-top: 3px solid var(--bsp-blue);
+  text-align: center;
+}
+
+.card-service .card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-xl);
+  background: var(--bsp-blue-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto var(--space-4);
+}
+
+/* Stat card variant */
+.card-stat {
+  text-align: center;
+  padding: var(--space-6);
+}
+
+.card-stat-number {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--bsp-blue-dark);
+  line-height: 1;
+  margin-bottom: var(--space-2);
+}
+
+.card-stat-label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Highlight card */
+.card-highlight {
+  background: linear-gradient(135deg, var(--bsp-navy) 0%, #1A1A7A 100%);
+  color: white;
+  border: none;
+}
+
+.card-highlight .card-title  { color: white; }
+.card-highlight .card-desc   { color: rgba(255,255,255,0.8); }
+.card-highlight:hover         { box-shadow: var(--shadow-lg); }
+
+/* ─── ALERTS / CALLOUTS ───────────────────────────────────── */
+.alert {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  border: 1px solid;
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+
+.alert-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.alert-title {
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.alert-info    { background: var(--bsp-blue-pale);  border-color: var(--bsp-blue);  color: #1A5F7A; }
+.alert-success { background: var(--bsp-green-pale); border-color: var(--bsp-green); color: #166534; }
+.alert-warning { background: var(--bsp-peach-pale); border-color: var(--bsp-peach); color: #92400E; }
+.alert-error   { background: #FFF5F5; border-color: #FCA5A5; color: #7F1D1D; }
+
+/* ─── FORM ELEMENTS ───────────────────────────────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.form-label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-strong);
+}
+
+.form-label-required::after {
+  content: ' *';
+  color: #EF4444;
+}
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text-strong);
+  background: var(--bsp-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  outline: none;
+  appearance: none;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--bsp-blue);
+  box-shadow: 0 0 0 3px rgba(110,193,228,0.18);
+}
+
+.form-input::placeholder { color: var(--color-text-muted); }
+
+.form-hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.form-error {
+  font-size: var(--text-xs);
+  color: #EF4444;
+}
+
+.form-input.has-error { border-color: #EF4444; }
+.form-input.is-valid  { border-color: var(--bsp-green); }
+
+.form-textarea { min-height: 100px; resize: vertical; }
+
+/* Checkbox & Radio */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+
+.form-check-input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--bsp-blue);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.form-check-label {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+/* ─── NAVIGATION / NAV BAR ────────────────────────────────── */
+.navbar {
+  background: var(--bsp-white);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-4) var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-xs);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--text-md);
+  color: var(--color-text-strong);
+}
+
+.navbar-logo {
+  width: 40px;
+  height: 40px;
+  background: var(--bsp-blue);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  list-style: none;
+}
+
+.navbar-link {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  transition: all var(--transition-fast);
+}
+
+.navbar-link:hover {
+  background: var(--bsp-blue-pale);
+  color: var(--bsp-blue-dark);
+  text-decoration: none;
+}
+
+.navbar-link.active {
+  color: var(--bsp-blue-dark);
+  font-weight: 500;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ─── HERO SECTION ────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, var(--bsp-navy-pale) 0%, var(--bsp-coral-pale) 100%);
+  border-radius: var(--radius-xl);
+  padding: var(--space-16) var(--space-12);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,155,144,0.18), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--bsp-coral-light);
+  color: var(--bsp-coral-dark);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-5);
+}
+
+.hero-title {
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  color: var(--bsp-navy);
+  line-height: var(--leading-tight);
+  margin-bottom: var(--space-5);
+  max-width: 700px;
+  margin-inline: auto;
+}
+
+.hero-title span {
+  color: var(--bsp-coral-dark);
+}
+
+.hero-subtitle {
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+  max-width: 50ch;
+  margin: 0 auto var(--space-8);
+  line-height: var(--leading-relaxed);
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ─── SERVICE GRID ────────────────────────────────────────── */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+/* ─── FAQ ACCORDION ───────────────────────────────────────── */
+.accordion {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.accordion-item:last-child { border-bottom: none; }
+
+.accordion-trigger {
+  width: 100%;
+  padding: var(--space-5) var(--space-6);
+  background: none;
+  border: none;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--color-text-strong);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  transition: background var(--transition-fast);
+}
+
+.accordion-trigger:hover { background: var(--color-surface); }
+
+.accordion-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--bsp-blue-pale);
+  color: var(--bsp-blue-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: transform var(--transition-normal);
+}
+
+.accordion-panel {
+  padding: 0 var(--space-6) var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+}
+
+/* ─── AVATAR ──────────────────────────────────────────────── */
+.avatar {
+  border-radius: var(--radius-full);
+  background: var(--bsp-blue);
+  color: white;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar-sm  { width: 32px;  height: 32px;  font-size: var(--text-xs); }
+.avatar-md  { width: 44px;  height: 44px;  font-size: var(--text-sm); }
+.avatar-lg  { width: 64px;  height: 64px;  font-size: var(--text-lg); }
+.avatar-xl  { width: 96px;  height: 96px;  font-size: var(--text-2xl); }
+
+.avatar-green  { background: var(--bsp-green); }
+.avatar-peach  { background: var(--bsp-peach); color: var(--bsp-charcoal); }
+.avatar-slate  { background: var(--bsp-slate); }
+
+/* ─── DIVIDER ─────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: var(--space-8) 0;
+}
+
+.divider-label {
+  text-align: center;
+  position: relative;
+  margin: var(--space-8) 0;
+}
+
+.divider-label::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.divider-label span {
+  position: relative;
+  background: var(--color-bg);
+  padding: 0 var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* ─── PROGRESS / STEP INDICATOR ──────────────────────────── */
+.steps {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--color-border);
+}
+
+.step.completed::after { background: var(--bsp-blue); }
+
+.step-number {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-border);
+  background: var(--bsp-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  position: relative;
+  z-index: 1;
+  transition: all var(--transition-normal);
+}
+
+.step.active .step-number {
+  border-color: var(--bsp-blue);
+  background: var(--bsp-blue);
+  color: white;
+  box-shadow: 0 0 0 4px var(--bsp-blue-pale);
+}
+
+.step.completed .step-number {
+  border-color: var(--bsp-blue);
+  background: var(--bsp-blue);
+  color: white;
+}
+
+.step-label {
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.step.active .step-label { color: var(--bsp-blue-dark); font-weight: 600; }
+
+/* ─── CHIP / TAG ──────────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text);
+  cursor: default;
+  transition: all var(--transition-fast);
+}
+
+.chip:hover { background: var(--bsp-blue-pale); border-color: var(--bsp-blue); color: var(--bsp-blue-dark); }
+.chip-selected { background: var(--bsp-blue-light); border-color: var(--bsp-blue); color: var(--bsp-blue-dark); }
+
+/* ─── TABLE ───────────────────────────────────────────────── */
+.table-wrapper {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+table.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.ds-table thead {
+  background: var(--color-surface);
+}
+
+.ds-table th {
+  padding: var(--space-4) var(--space-5);
+  text-align: left;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ds-table td {
+  padding: var(--space-4) var(--space-5);
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ds-table tbody tr:last-child td { border-bottom: none; }
+
+.ds-table tbody tr:hover td { background: var(--bsp-blue-pale); }
+
+/* ─── SECTION INTRO HELPER ────────────────────────────────── */
+.intro-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  align-items: center;
+  padding: var(--space-8);
+  background: var(--bsp-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-6);
+}
+
+/* ─── BILINGUAL LABEL ─────────────────────────────────────── */
+.bilingual-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: linear-gradient(90deg, var(--bsp-blue-light) 50%, var(--bsp-peach-light) 50%);
+  border: 1px solid var(--bsp-blue);
+  border-radius: var(--radius-full);
+  padding: 2px var(--space-3) 2px var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--bsp-charcoal);
+}
+
+/* ─── TOKEN REFERENCE BLOCK ───────────────────────────────── */
+.token-table {
+  width: 100%;
+  font-size: var(--text-xs);
+  font-family: monospace;
+  border-collapse: collapse;
+}
+
+.token-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.token-table td:first-child { color: var(--bsp-blue-dark); }
+.token-table td:last-child  { color: var(--color-text-muted); }
+
+.token-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-right: 4px;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* ─── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .ds-layout {
+    grid-template-columns: 1fr;
+  }
+  .ds-sidebar {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .ds-main { padding: var(--space-8) var(--space-6); }
+  .service-grid { grid-template-columns: 1fr; }
+  .hero-title { font-size: var(--text-2xl); }
+}
+</style>
+</head>
+<body>
+
+<div class="ds-layout">
+
+  <!-- ── SIDEBAR NAV ── -->
+  <aside class="ds-sidebar">
+    <div class="ds-sidebar-brand">
+      <div class="ds-sidebar-logo">BSP</div>
+      <div>
+        <div class="ds-sidebar-name">BSP Design System</div>
+        <div class="ds-sidebar-sub">Claude Edition v1.0</div>
+      </div>
+    </div>
+
+    <nav>
+      <div class="ds-nav-section">
+        <div class="ds-nav-label">Foundation</div>
+        <a href="#colours" class="ds-nav-link">Colours</a>
+        <a href="#typography" class="ds-nav-link">Typography</a>
+        <a href="#spacing" class="ds-nav-link">Spacing</a>
+        <a href="#tokens" class="ds-nav-link">Token Reference</a>
+      </div>
+      <div class="ds-nav-section">
+        <div class="ds-nav-label">Components</div>
+        <a href="#buttons" class="ds-nav-link">Buttons</a>
+        <a href="#badges" class="ds-nav-link">Badges</a>
+        <a href="#cards" class="ds-nav-link">Cards</a>
+        <a href="#alerts" class="ds-nav-link">Alerts</a>
+        <a href="#forms" class="ds-nav-link">Forms</a>
+        <a href="#navigation" class="ds-nav-link">Navigation</a>
+        <a href="#avatar" class="ds-nav-link">Avatars</a>
+      </div>
+      <div class="ds-nav-section">
+        <div class="ds-nav-label">Patterns</div>
+        <a href="#hero" class="ds-nav-link">Hero</a>
+        <a href="#services" class="ds-nav-link">Services</a>
+        <a href="#faq" class="ds-nav-link">FAQ</a>
+        <a href="#steps" class="ds-nav-link">Steps</a>
+        <a href="#table" class="ds-nav-link">Table</a>
+      </div>
+      <div class="ds-nav-section">
+        <div class="ds-nav-label">Brand</div>
+        <a href="#voice" class="ds-nav-link">Voice Rules</a>
+        <a href="#bilingual" class="ds-nav-link">Bilingual Patterns</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="ds-main">
+
+    <!-- PAGE TITLE -->
+    <div style="margin-bottom: var(--space-12);">
+      <!-- Logo lockup -->
+      <div style="display:flex; align-items:center; gap:var(--space-4); margin-bottom:var(--space-6); padding:var(--space-5) var(--space-6); background:var(--bsp-navy-pale); border:1px solid var(--bsp-navy-light); border-radius:var(--radius-lg);">
+        <div style="width:52px; height:52px; background:var(--bsp-coral); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex-shrink:0;">🦜</div>
+        <div>
+          <div style="font-family:var(--font-heading); font-size:var(--text-lg); font-weight:700; color:var(--bsp-navy); line-height:1.2;">Blackburn Speech &amp; Paediatric Therapy</div>
+          <div style="font-size:var(--text-xs); color:var(--color-text-muted); margin-top:2px;">Logo colours extracted from BSPT-Just-Logo-no-bg.png</div>
+        </div>
+        <div style="display:flex; gap:var(--space-3); margin-left:auto; flex-shrink:0;">
+          <div style="text-align:center;">
+            <div style="width:36px; height:36px; background:#000053; border-radius:var(--radius-sm); margin:0 auto var(--space-1);"></div>
+            <div style="font-size:10px; font-family:monospace; color:var(--color-text-muted);">#000053</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="width:36px; height:36px; background:#FF9B90; border-radius:var(--radius-sm); margin:0 auto var(--space-1);"></div>
+            <div style="font-size:10px; font-family:monospace; color:var(--color-text-muted);">#FF9B90</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="badge badge-charcoal badge-dot" style="margin-bottom: var(--space-4);">BSP × Claude</div>
+      <h1 style="font-size: var(--text-3xl); font-weight: 700; margin-bottom: var(--space-4); color:var(--bsp-navy);">BSP Design System</h1>
+      <p style="font-size: var(--text-md); color: var(--color-text-muted); max-width: 55ch; line-height: var(--leading-relaxed);">
+        A design language for Blackburn Speech &amp; Paediatric Therapy — built on BSP's true logo colours, expressed through Claude's clean, minimal aesthetic.
+      </p>
+      <div style="display:flex; gap: var(--space-3); margin-top: var(--space-6); flex-wrap:wrap;">
+        <span class="chip chip-selected" style="background:var(--bsp-navy-light); border-color:var(--bsp-navy); color:var(--bsp-navy);">Logo Navy: #000053</span>
+        <span class="chip chip-selected" style="background:var(--bsp-coral-light); border-color:var(--bsp-coral); color:var(--bsp-coral-dark);">Logo Coral: #FF9B90</span>
+        <span class="chip chip-selected">Web Blue: #6EC1E4</span>
+        <span class="chip chip-selected">Peach: #FFBC7D</span>
+        <span class="chip">Outfit + DM Sans</span>
+        <span class="chip">blackburnslp.com.au</span>
+      </div>
+    </div>
+
+    <!-- ══════════════════ COLOURS ══════════════════ -->
+    <section class="ds-section" id="colours">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Foundation</div>
+        <h2 class="ds-section-title">Colour Palette</h2>
+        <p class="ds-section-desc">Extracted directly from BSP's Elementor kit. All tokens are available as CSS custom properties.</p>
+      </div>
+
+      <!-- LOGO COLOURS — top priority -->
+      <div style="display:inline-flex; align-items:center; gap:var(--space-2); background:var(--bsp-navy); color:white; font-size:var(--text-xs); font-weight:600; padding:var(--space-2) var(--space-4); border-radius:var(--radius-full); margin-bottom:var(--space-4);">
+        🦜 Logo Colours — extracted from BSPT-Just-Logo-no-bg.png
+      </div>
+      <div class="ds-token-grid" style="margin-bottom: var(--space-8);">
+        <div class="ds-color-chip" style="border: 2px solid var(--bsp-navy);">
+          <div class="ds-color-swatch" style="background:#000053;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name" style="color:var(--bsp-navy);">Logo Navy ★</div>
+            <div class="ds-color-hex">#000053 · --bsp-navy</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#1A1A7A;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Navy Mid</div>
+            <div class="ds-color-hex">#1A1A7A · --bsp-navy-mid</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#E8E8F5; border:1px solid #ccc;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Navy Light</div>
+            <div class="ds-color-hex">#E8E8F5 · --bsp-navy-light</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#F2F2FA; border:1px solid #ccc;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Navy Pale</div>
+            <div class="ds-color-hex">#F2F2FA · --bsp-navy-pale</div>
+          </div>
+        </div>
+        <div class="ds-color-chip" style="border: 2px solid var(--bsp-coral);">
+          <div class="ds-color-swatch" style="background:#FF9B90;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name" style="color:var(--bsp-coral-dark);">Logo Coral ★</div>
+            <div class="ds-color-hex">#FF9B90 · --bsp-coral</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#E8705F;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Coral Dark</div>
+            <div class="ds-color-hex">#E8705F · --bsp-coral-dark</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#FFE0DC; border:1px solid #FFB5AE;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Coral Light</div>
+            <div class="ds-color-hex">#FFE0DC · --bsp-coral-light</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#FFF4F3; border:1px solid #FFD5D1;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Coral Pale</div>
+            <div class="ds-color-hex">#FFF4F3 · --bsp-coral-pale</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size: var(--text-base); margin-bottom: var(--space-4); color: var(--color-text-muted); font-weight:500;">Web Accent — Sky Blue (Elementor kit)</h3>
+      <div class="ds-token-grid">
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#6EC1E4;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">BSP Blue</div>
+            <div class="ds-color-hex">#6EC1E4 · --bsp-blue</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#3A96C0;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Blue Dark</div>
+            <div class="ds-color-hex">#3A96C0 · --bsp-blue-dark</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#D9F0FA;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Blue Light</div>
+            <div class="ds-color-hex">#D9F0FA · --bsp-blue-light</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#EFF8FD; border:1px solid #E0EFF8;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Blue Pale</div>
+            <div class="ds-color-hex">#EFF8FD · --bsp-blue-pale</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size: var(--text-base); margin-bottom: var(--space-4); color: var(--color-text-muted); font-weight:500;">Warm Accent (Peach)</h3>
+      <div class="ds-token-grid">
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#FFBC7D;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">BSP Peach</div>
+            <div class="ds-color-hex">#FFBC7D · --bsp-peach</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#E8982F;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Peach Dark</div>
+            <div class="ds-color-hex">#E8982F · --bsp-peach-dark</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#FFF0DC; border:1px solid #FFE5C0;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Peach Light</div>
+            <div class="ds-color-hex">#FFF0DC · --bsp-peach-light</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#FFF8EE; border:1px solid #FFECD8;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Peach Pale</div>
+            <div class="ds-color-hex">#FFF8EE · --bsp-peach-pale</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size: var(--text-base); margin-bottom: var(--space-4); color: var(--color-text-muted); font-weight:500;">Growth Accent (Green)</h3>
+      <div class="ds-token-grid">
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#61CE70;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">BSP Green</div>
+            <div class="ds-color-hex">#61CE70 · --bsp-green</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#3DAF4E;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Green Dark</div>
+            <div class="ds-color-hex">#3DAF4E · --bsp-green-dark</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#DFFAE3; border:1px solid #C8F0CC;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Green Light</div>
+            <div class="ds-color-hex">#DFFAE3 · --bsp-green-light</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size: var(--text-base); margin-bottom: var(--space-4); color: var(--color-text-muted); font-weight:500;">Neutrals</h3>
+      <div class="ds-token-grid">
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#2D3142;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Charcoal</div>
+            <div class="ds-color-hex">#2D3142 · --bsp-charcoal</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#54595F;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Slate</div>
+            <div class="ds-color-hex">#54595F · --bsp-slate</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#7A7A7A;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Muted</div>
+            <div class="ds-color-hex">#7A7A7A · --bsp-muted</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#F7F8FA; border:1px solid #E8E8E8;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Surface</div>
+            <div class="ds-color-hex">#F7F8FA · --bsp-surface</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#FAFAF8; border:1px solid #E8E8E8;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Background</div>
+            <div class="ds-color-hex">#FAFAF8 · --bsp-bg</div>
+          </div>
+        </div>
+        <div class="ds-color-chip">
+          <div class="ds-color-swatch" style="background:#E8E8E8;"></div>
+          <div class="ds-color-info">
+            <div class="ds-color-name">Border</div>
+            <div class="ds-color-hex">#E8E8E8 · --bsp-border</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ TYPOGRAPHY ══════════════════ -->
+    <section class="ds-section" id="typography">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Foundation</div>
+        <h2 class="ds-section-title">Typography</h2>
+        <p class="ds-section-desc">Outfit for headings, DM Sans for body. Short sentences for impact — no more than two lines before a break.</p>
+      </div>
+
+      <div class="ds-preview">
+        <div class="ds-preview-canvas column" style="padding: var(--space-8);">
+
+          <div class="ds-type-row">
+            <div class="ds-type-label">4xl / 700</div>
+            <div style="font-family:var(--font-heading); font-size:var(--text-4xl); font-weight:700; color:var(--color-text-strong); line-height:1.1;">Bilingual Therapy</div>
+            <div class="ds-type-meta">Outfit · 48px · Heading 1</div>
+          </div>
+
+          <div class="ds-type-row">
+            <div class="ds-type-label">3xl / 700</div>
+            <div style="font-family:var(--font-heading); font-size:var(--text-3xl); font-weight:700; color:var(--color-text-strong);">For Growing Families</div>
+            <div class="ds-type-meta">Outfit · 36px · Heading 2</div>
+          </div>
+
+          <div class="ds-type-row">
+            <div class="ds-type-label">2xl / 600</div>
+            <div style="font-family:var(--font-heading); font-size:var(--text-2xl); font-weight:600; color:var(--color-text-strong);">Speech Pathology</div>
+            <div class="ds-type-meta">Outfit · 30px · Heading 3</div>
+          </div>
+
+          <div class="ds-type-row">
+            <div class="ds-type-label">xl / 600</div>
+            <div style="font-family:var(--font-heading); font-size:var(--text-xl); font-weight:600; color:var(--color-text-strong);">Occupational Therapy</div>
+            <div class="ds-type-meta">Outfit · 24px · Heading 4</div>
+          </div>
+
+          <div class="ds-type-row">
+            <div class="ds-type-label">md / 400</div>
+            <div style="font-family:var(--font-body); font-size:var(--text-md); color:var(--color-text);">We partner with families to make sure that they don't have to parent alone.</div>
+            <div class="ds-type-meta">DM Sans · 18px · Lead</div>
+          </div>
+
+          <div class="ds-type-row">
+            <div class="ds-type-label">base / 400</div>
+            <div style="font-family:var(--font-body); font-size:var(--text-base); color:var(--color-text);">We provide Speech Therapy and Occupational Therapy in English, Mandarin, and Cantonese to help bilingual children grow.</div>
+            <div class="ds-type-meta">DM Sans · 16px · Body</div>
+          </div>
+
+          <div class="ds-type-row">
+            <div class="ds-type-label">sm / 400</div>
+            <div style="font-family:var(--font-body); font-size:var(--text-sm); color:var(--color-text-muted);">Serving families from Box Hill, Burwood, Doncaster, Nunawading, and surrounding suburbs.</div>
+            <div class="ds-type-meta">DM Sans · 14px · Caption</div>
+          </div>
+
+          <div class="ds-type-row">
+            <div class="ds-type-label">xs / 600</div>
+            <div style="font-family:var(--font-body); font-size:var(--text-xs); font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--color-text-muted);">Services · Group Therapy · Medicare · NDIS</div>
+            <div class="ds-type-meta">DM Sans · 12px · Label</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ SPACING ══════════════════ -->
+    <section class="ds-section" id="spacing">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Foundation</div>
+        <h2 class="ds-section-title">Spacing Scale</h2>
+        <p class="ds-section-desc">4px base unit. Use consistently via CSS tokens to maintain rhythm.</p>
+      </div>
+
+      <div class="ds-preview">
+        <div class="ds-preview-canvas column">
+          <div class="ds-space-row"><div class="ds-space-label">--space-1 · 4px</div> <div class="ds-space-bar" style="width:4px;"></div></div>
+          <div class="ds-space-row"><div class="ds-space-label">--space-2 · 8px</div> <div class="ds-space-bar" style="width:8px;"></div></div>
+          <div class="ds-space-row"><div class="ds-space-label">--space-3 · 12px</div><div class="ds-space-bar" style="width:12px;"></div></div>
+          <div class="ds-space-row"><div class="ds-space-label">--space-4 · 16px</div><div class="ds-space-bar" style="width:16px;"></div></div>
+          <div class="ds-space-row"><div class="ds-space-label">--space-5 · 20px</div><div class="ds-space-bar" style="width:20px;"></div></div>
+          <div class="ds-space-row"><div class="ds-space-label">--space-6 · 24px</div><div class="ds-space-bar" style="width:24px;"></div></div>
+          <div class="ds-space-row"><div class="ds-space-label">--space-8 · 32px</div><div class="ds-space-bar" style="width:32px;"></div></div>
+          <div class="ds-space-row"><div class="ds-space-label">--space-10 · 40px</div><div class="ds-space-bar" style="width:40px;"></div></div>
+          <div class="ds-space-row"><div class="ds-space-label">--space-12 · 48px</div><div class="ds-space-bar" style="width:48px;"></div></div>
+          <div class="ds-space-row"><div class="ds-space-label">--space-16 · 64px</div><div class="ds-space-bar" style="width:64px;"></div></div>
+          <div class="ds-space-row"><div class="ds-space-label">--space-20 · 80px</div><div class="ds-space-bar" style="width:80px;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ TOKEN REFERENCE ══════════════════ -->
+    <section class="ds-section" id="tokens">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Foundation</div>
+        <h2 class="ds-section-title">Token Reference</h2>
+        <p class="ds-section-desc">Copy this <code style="font-size:0.85em; background:var(--color-surface); padding:2px 6px; border-radius:4px;">:root</code> block into any Claude artifact or HTML file to use the full BSP design system.</p>
+      </div>
+
+      <div class="ds-preview">
+        <div class="ds-preview-code"><code>:root {
+  /* ══ LOGO COLOURS (from BSPT-Just-Logo-no-bg.png) ══ */
+  --bsp-navy:        #000053;   /* Bird icon + text → headings, primary buttons */
+  --bsp-navy-mid:    #1A1A7A;   /* Hover state */
+  --bsp-navy-light:  #E8E8F5;   /* Tint backgrounds */
+  --bsp-navy-pale:   #F2F2FA;   /* Soft wash */
+
+  --bsp-coral:       #FF9B90;   /* Speech bubble → CTA buttons, highlights */
+  --bsp-coral-dark:  #E8705F;   /* Hover state */
+  --bsp-coral-light: #FFE0DC;   /* Tint backgrounds */
+  --bsp-coral-pale:  #FFF4F3;   /* Soft wash */
+
+  /* ══ WEB ACCENT COLOURS (Elementor kit) ══ */
+  --bsp-blue:        #6EC1E4;   /* Website sky blue */
+  --bsp-blue-dark:   #3A96C0;
+  --bsp-blue-light:  #D9F0FA;
+  --bsp-blue-pale:   #EFF8FD;
+
+  --bsp-green:       #61CE70;   /* Success / NDIS */
+  --bsp-green-dark:  #3DAF4E;
+  --bsp-green-light: #DFFAE3;
+
+  --bsp-peach:       #FFBC7D;   /* Warmth / secondary CTA */
+  --bsp-peach-dark:  #E8982F;
+  --bsp-peach-light: #FFF0DC;
+
+  /* ══ NEUTRALS ══ */
+  --bsp-slate:       #54595F;
+  --bsp-muted:       #7A7A7A;
+  --bsp-border:      #E8E8E8;
+  --bsp-surface:     #F7F8FA;
+  --bsp-bg:          #FAFAF8;
+  --bsp-white:       #FFFFFF;
+
+  /* ══ TYPOGRAPHY ══ */
+  --font-heading: 'Outfit', system-ui, sans-serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  /* ══ RADII ══ */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* ══ SHADOWS ══ */
+  --shadow-sm: 0 2px 6px rgba(0,0,83,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,83,0.10);
+  --shadow-lg: 0 8px 32px rgba(0,0,83,0.12);
+}</code></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ BUTTONS ══════════════════ -->
+    <section class="ds-section" id="buttons">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Components</div>
+        <h2 class="ds-section-title">Buttons</h2>
+        <p class="ds-section-desc">Full-pill radius (--radius-full). CTA peach is for primary conversion actions like "Book Now" and "Request Service".</p>
+      </div>
+
+      <div class="ds-preview">
+        <div class="ds-preview-canvas">
+          <a href="#" class="btn btn-primary btn-md">Book Now</a>
+          <a href="#" class="btn btn-secondary btn-md">Learn More</a>
+          <a href="#" class="btn btn-cta btn-md">Request Service</a>
+          <a href="#" class="btn btn-success btn-md">Confirmed</a>
+          <a href="#" class="btn btn-ghost btn-md">Cancel</a>
+        </div>
+        <div style="padding: var(--space-4) var(--space-6); background:var(--bsp-navy-pale); border-top:1px solid var(--bsp-navy-light); font-size:var(--text-xs); color:var(--color-text-muted);">
+          <strong style="color:var(--bsp-navy);">Primary (navy #000053)</strong> = main actions like "Book Now" &nbsp;|&nbsp;
+          <strong style="color:var(--bsp-coral-dark);">CTA (coral #FF9B90)</strong> = conversion actions like "Request Service"
+        </div>
+      </div>
+
+      <h4 style="font-size:var(--text-sm); font-weight:600; margin-bottom:var(--space-4); color:var(--color-text-muted);">Sizes</h4>
+      <div class="ds-preview">
+        <div class="ds-preview-canvas" style="align-items:center;">
+          <a href="#" class="btn btn-primary btn-sm">Small</a>
+          <a href="#" class="btn btn-primary btn-md">Medium</a>
+          <a href="#" class="btn btn-primary btn-lg">Large</a>
+          <a href="#" class="btn btn-primary btn-xl">Extra Large</a>
+        </div>
+      </div>
+
+      <h4 style="font-size:var(--text-sm); font-weight:600; margin-bottom:var(--space-4); color:var(--color-text-muted);">States</h4>
+      <div class="ds-preview">
+        <div class="ds-preview-canvas">
+          <a href="#" class="btn btn-primary btn-md">Normal</a>
+          <a href="#" class="btn btn-primary btn-md" style="background:var(--bsp-blue-dark); transform:translateY(-1px);">Hovered</a>
+          <a href="#" class="btn btn-primary btn-md" aria-disabled="true">Disabled</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ BADGES ══════════════════ -->
+    <section class="ds-section" id="badges">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Components</div>
+        <h2 class="ds-section-title">Badges</h2>
+        <p class="ds-section-desc">Use for service types, funding options, and status indicators.</p>
+      </div>
+
+      <div class="ds-preview">
+        <div class="ds-preview-canvas">
+          <span class="badge badge-charcoal">BSP Navy</span>
+          <span class="badge badge-coral">BSP Coral</span>
+          <span class="badge badge-blue">Speech Pathology</span>
+          <span class="badge badge-green">NDIS Registered</span>
+          <span class="badge badge-peach">Group Therapy</span>
+          <span class="badge badge-neutral">Medicare CDM</span>
+        </div>
+      </div>
+
+      <div class="ds-preview">
+        <div class="ds-preview-canvas">
+          <span class="badge badge-charcoal badge-dot">English</span>
+          <span class="badge badge-coral badge-dot">Cantonese · 廣東話</span>
+          <span class="badge badge-blue badge-dot">Mandarin · 普通話</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ CARDS ══════════════════ -->
+    <section class="ds-section" id="cards">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Components</div>
+        <h2 class="ds-section-title">Cards</h2>
+        <p class="ds-section-desc">Cards are the main content container. Lead with the patient's experience before clinical details.</p>
+      </div>
+
+      <h4 style="font-size:var(--text-sm); font-weight:600; margin-bottom:var(--space-4); color:var(--color-text-muted);">Default Card</h4>
+      <div class="ds-preview">
+        <div class="ds-preview-canvas" style="padding:var(--space-8);">
+          <div class="card" style="width:280px;">
+            <div class="card-header">
+              <span class="badge badge-blue">Speech Pathology</span>
+              <span class="badge badge-green badge-dot">Available</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title">Your child's voice matters</div>
+              <div class="card-desc">We help bilingual children navigate communication challenges in English, Cantonese, and Mandarin.</div>
+            </div>
+            <div class="card-footer">
+              <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+              <a href="#" class="btn btn-ghost btn-sm">→</a>
+            </div>
+          </div>
+
+          <div class="card card-highlight" style="width:280px;">
+            <div class="card-body" style="padding:var(--space-8);">
+              <div style="font-size:var(--text-sm); font-weight:600; color:rgba(255,255,255,0.7); margin-bottom:var(--space-3); text-transform:uppercase; letter-spacing:0.06em;">Our Vision</div>
+              <div class="card-title">A beacon of hope for bilingual families</div>
+              <div class="card-desc">Culturally responsive. Evidence-informed. Multidisciplinary.</div>
+              <div style="margin-top:var(--space-6);">
+                <a href="#" class="btn btn-sm" style="background:rgba(255,255,255,0.15); color:white; border-color:rgba(255,255,255,0.3); backdrop-filter:blur(4px);">Meet the Team</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h4 style="font-size:var(--text-sm); font-weight:600; margin-bottom:var(--space-4); color:var(--color-text-muted);">Service Cards</h4>
+      <div class="ds-preview">
+        <div class="ds-preview-canvas bg-surface">
+          <div class="card card-service" style="width:200px;">
+            <div class="card-body">
+              <div class="card-icon">🗣️</div>
+              <div class="card-title" style="font-size:var(--text-base);">Speech Pathology</div>
+              <div class="card-desc" style="font-size:var(--text-xs);">Communication in English, Cantonese &amp; Mandarin</div>
+            </div>
+          </div>
+          <div class="card card-service" style="width:200px; border-top-color:var(--bsp-green);">
+            <div class="card-body">
+              <div class="card-icon" style="background:var(--bsp-green-pale);">🤸</div>
+              <div class="card-title" style="font-size:var(--text-base);">Occupational Therapy</div>
+              <div class="card-desc" style="font-size:var(--text-xs);">Everyday skills and independence</div>
+            </div>
+          </div>
+          <div class="card card-service" style="width:200px; border-top-color:var(--bsp-peach);">
+            <div class="card-body">
+              <div class="card-icon" style="background:var(--bsp-peach-pale);">🎭</div>
+              <div class="card-title" style="font-size:var(--text-base);">Play Therapy</div>
+              <div class="card-desc" style="font-size:var(--text-xs);">Social-emotional growth through play</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h4 style="font-size:var(--text-sm); font-weight:600; margin-bottom:var(--space-4); color:var(--color-text-muted);">Stat Cards</h4>
+      <div class="ds-preview">
+        <div class="ds-preview-canvas bg-blue">
+          <div class="card" style="width:160px;"><div class="card-stat"><div class="card-stat-number">3</div><div class="card-stat-label">Languages</div></div></div>
+          <div class="card" style="width:160px;"><div class="card-stat"><div class="card-stat-number" style="color:var(--bsp-green-dark);">6+</div><div class="card-stat-label">Group Programmes</div></div></div>
+          <div class="card" style="width:160px;"><div class="card-stat"><div class="card-stat-number" style="color:var(--bsp-peach-dark);">Mon–Sat</div><div class="card-stat-label">Clinic Hours</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ ALERTS ══════════════════ -->
+    <section class="ds-section" id="alerts">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Components</div>
+        <h2 class="ds-section-title">Alerts &amp; Callouts</h2>
+        <p class="ds-section-desc">Use to surface funding info, NDIS notes, and important patient guidance. Never use shame or fear-based framing.</p>
+      </div>
+
+      <div class="ds-preview">
+        <div class="ds-preview-canvas column">
+          <div class="alert alert-info">
+            <span class="alert-icon">ℹ️</span>
+            <div>
+              <div class="alert-title">NDIS Supported</div>
+              We work with self-managed and plan-managed NDIS plans. Speak to us in English, Cantonese, or Mandarin.
+            </div>
+          </div>
+          <div class="alert alert-success">
+            <span class="alert-icon">✅</span>
+            <div>
+              <div class="alert-title">Booking Confirmed</div>
+              We've matched your child with the right therapist. Our admin team will contact you to confirm the first session.
+            </div>
+          </div>
+          <div class="alert alert-warning">
+            <span class="alert-icon">⚡</span>
+            <div>
+              <div class="alert-title">Saturday Groups Available</div>
+              Group therapy runs on Saturdays — including Cook &amp; Connect, Dance in Motion, and Board Game Social Skills.
+            </div>
+          </div>
+          <div class="alert alert-error">
+            <span class="alert-icon">⚠️</span>
+            <div>
+              <div class="alert-title">Something went wrong</div>
+              Please try submitting your request again or call us directly.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ FORMS ══════════════════ -->
+    <section class="ds-section" id="forms">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Components</div>
+        <h2 class="ds-section-title">Form Elements</h2>
+        <p class="ds-section-desc">Clean, accessible inputs for service request forms, newsletter signups, and contact forms.</p>
+      </div>
+
+      <div class="ds-preview">
+        <div class="ds-preview-canvas column" style="max-width:480px;">
+
+          <div class="form-group">
+            <label class="form-label form-label-required">Child's preferred name</label>
+            <input class="form-input" type="text" placeholder="e.g. Mei Mei">
+            <span class="form-hint">As they like to be called in sessions.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Home language(s)</label>
+            <select class="form-select">
+              <option value="">Select language...</option>
+              <option>Cantonese (廣東話)</option>
+              <option>Mandarin (普通話)</option>
+              <option>English</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label form-label-required">Email address</label>
+            <input class="form-input is-valid" type="email" value="parent@example.com">
+            <span class="form-hint" style="color:var(--bsp-green-dark);">✓ Looks good</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tell us about your child's needs</label>
+            <textarea class="form-textarea" placeholder="E.g. My child speaks Cantonese at home and English at school. I'm not sure if their language delay is due to bilingualism or something else..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-check">
+              <input class="form-check-input" type="checkbox" checked>
+              <span class="form-check-label">Yes — send me simple tips to support my child's bilingual growth!</span>
+            </label>
+          </div>
+
+          <a href="#" class="btn btn-cta btn-lg" style="align-self:flex-start;">Submit Service Request</a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ NAVIGATION ══════════════════ -->
+    <section class="ds-section" id="navigation">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Components</div>
+        <h2 class="ds-section-title">Navigation</h2>
+        <p class="ds-section-desc">Clean white navbar — matches BSP's website header aesthetic.</p>
+      </div>
+
+      <div class="ds-preview">
+        <div style="padding: 0;">
+          <nav class="navbar" style="border-radius:0;">
+            <div class="navbar-brand">
+              <div class="navbar-logo">BSP</div>
+              Blackburn Speech &amp; Paediatric Therapy
+            </div>
+            <ul class="navbar-nav">
+              <li><a href="#" class="navbar-link active">Home</a></li>
+              <li><a href="#" class="navbar-link">Services</a></li>
+              <li><a href="#" class="navbar-link">Our Team</a></li>
+              <li><a href="#" class="navbar-link">Resources</a></li>
+            </ul>
+            <div class="navbar-actions">
+              <a href="#" class="btn btn-cta btn-md">Book Now</a>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ AVATARS ══════════════════ -->
+    <section class="ds-section" id="avatar">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Components</div>
+        <h2 class="ds-section-title">Avatars</h2>
+        <p class="ds-section-desc">For team members, testimonials, and user accounts.</p>
+      </div>
+
+      <div class="ds-preview">
+        <div class="ds-preview-canvas" style="align-items:center;">
+          <div class="avatar avatar-sm" style="background:var(--bsp-navy);">CW</div>
+          <div class="avatar avatar-md" style="background:var(--bsp-navy);">CW</div>
+          <div class="avatar avatar-lg" style="background:var(--bsp-navy);">CW</div>
+          <div class="avatar avatar-xl" style="background:var(--bsp-navy);">CW</div>
+          <div class="avatar avatar-md" style="background:var(--bsp-coral); color:var(--bsp-navy);">SLP</div>
+          <div class="avatar avatar-md avatar-green">OT</div>
+          <div class="avatar avatar-md avatar-slate">PT</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ HERO PATTERN ══════════════════ -->
+    <section class="ds-section" id="hero">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Patterns</div>
+        <h2 class="ds-section-title">Hero Section</h2>
+        <p class="ds-section-desc">For page headers and campaign landing sections.</p>
+      </div>
+
+      <div class="ds-preview">
+        <div class="ds-preview-canvas" style="padding:var(--space-6);">
+          <div class="hero" style="width:100%;">
+            <div class="hero-tag">🌐 English · 廣東話 · 普通話</div>
+            <h1 class="hero-title">
+              Bilingual Speech Therapy &amp; <span>Occupational Therapy</span>
+            </h1>
+            <p class="hero-subtitle">
+              We help bilingual children grow in communication, emotion, and independence — in your home language.
+            </p>
+            <div class="hero-actions">
+              <a href="#" class="btn btn-cta btn-lg">Request Service</a>
+              <a href="#" class="btn btn-secondary btn-lg">Meet Our Team</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ SERVICES PATTERN ══════════════════ -->
+    <section class="ds-section" id="services">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Patterns</div>
+        <h2 class="ds-section-title">Services Grid</h2>
+        <p class="ds-section-desc">3-column layout for service listing pages.</p>
+      </div>
+
+      <div class="ds-preview">
+        <div class="ds-preview-canvas bg-surface column">
+          <div class="service-grid" style="width:100%;">
+            <div class="card card-service">
+              <div class="card-body">
+                <div class="card-icon">🗣️</div>
+                <div class="card-title" style="font-size:var(--text-base);">Speech Pathology</div>
+                <div class="card-desc" style="font-size:var(--text-xs); margin-bottom:var(--space-4);">Communication in English, Cantonese &amp; Mandarin</div>
+                <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+              </div>
+            </div>
+            <div class="card card-service" style="border-top-color:var(--bsp-green);">
+              <div class="card-body">
+                <div class="card-icon" style="background:var(--bsp-green-pale);">🤸</div>
+                <div class="card-title" style="font-size:var(--text-base);">Occupational Therapy</div>
+                <div class="card-desc" style="font-size:var(--text-xs); margin-bottom:var(--space-4);">Daily skills, sensory processing &amp; independence</div>
+                <a href="#" class="btn btn-success btn-sm">Learn More</a>
+              </div>
+            </div>
+            <div class="card card-service" style="border-top-color:var(--bsp-peach);">
+              <div class="card-body">
+                <div class="card-icon" style="background:var(--bsp-peach-pale);">🧸</div>
+                <div class="card-title" style="font-size:var(--text-base);">Play Therapy</div>
+                <div class="card-desc" style="font-size:var(--text-xs); margin-bottom:var(--space-4);">Social-emotional growth through therapeutic play</div>
+                <a href="#" class="btn btn-cta btn-sm">Learn More</a>
+              </div>
+            </div>
+            <div class="card card-service" style="border-top-color:#A78BFA;">
+              <div class="card-body">
+                <div class="card-icon" style="background:#F3EFFE;">🧠</div>
+                <div class="card-title" style="font-size:var(--text-base);">Psychology</div>
+                <div class="card-desc" style="font-size:var(--text-xs); margin-bottom:var(--space-4);">Assessments and emotional wellbeing support</div>
+                <a href="#" class="btn btn-sm" style="background:#A78BFA; color:white; border-color:#A78BFA;">Learn More</a>
+              </div>
+            </div>
+            <div class="card card-service" style="border-top-color:#F9A8D4;">
+              <div class="card-body">
+                <div class="card-icon" style="background:#FFF0F6;">🎮</div>
+                <div class="card-title" style="font-size:var(--text-base);">Group Therapy</div>
+                <div class="card-desc" style="font-size:var(--text-xs); margin-bottom:var(--space-4);">Social skills groups on Saturdays — cooking, dance, board games</div>
+                <a href="#" class="btn btn-sm" style="background:#F9A8D4; color:#831843; border-color:#F9A8D4;">Learn More</a>
+              </div>
+            </div>
+            <div class="card card-service" style="border-top-color:var(--bsp-slate);">
+              <div class="card-body">
+                <div class="card-icon" style="background:var(--color-surface);">🍽️</div>
+                <div class="card-title" style="font-size:var(--text-base);">Swallowing &amp; Feeding</div>
+                <div class="card-desc" style="font-size:var(--text-xs); margin-bottom:var(--space-4);">Feeding assessment for children from birth to 6 years</div>
+                <a href="#" class="btn btn-ghost btn-sm">Learn More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ FAQ PATTERN ══════════════════ -->
+    <section class="ds-section" id="faq">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Patterns</div>
+        <h2 class="ds-section-title">FAQ Accordion</h2>
+        <p class="ds-section-desc">For patient FAQs, funding explanations, and service details.</p>
+      </div>
+
+      <div class="ds-preview">
+        <div class="ds-preview-canvas column" style="padding:var(--space-8);">
+          <div class="accordion" style="width:100%;">
+            <div class="accordion-item">
+              <button class="accordion-trigger">
+                How do I start therapy at BSP?
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-panel">
+                Fill in the Service Request Form. We review your child's needs and match you with the right therapist. Our admin team contacts you to book the first session. You can speak to us in English, Cantonese, or Mandarin.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">
+                Do you offer bilingual therapy?
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-panel">
+                Yes. Our therapists provide sessions in English, Cantonese (廣東話), and Mandarin (普通話). This supports children and families with bilingual language development.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">
+                Do you accept NDIS?
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-panel">
+                Yes — we work with self-managed and plan-managed NDIS plans. We also accept Medicare CDM plans and private health insurance.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ STEPS PATTERN ══════════════════ -->
+    <section class="ds-section" id="steps">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Patterns</div>
+        <h2 class="ds-section-title">Steps / Process</h2>
+        <p class="ds-section-desc">For onboarding flows, booking process, and service journeys.</p>
+      </div>
+
+      <div class="ds-preview">
+        <div class="ds-preview-canvas column" style="padding:var(--space-10);">
+          <div class="steps" style="width:100%; max-width:600px; margin:0 auto;">
+            <div class="step completed">
+              <div class="step-number">✓</div>
+              <div class="step-label">Submit Form</div>
+            </div>
+            <div class="step active">
+              <div class="step-number">2</div>
+              <div class="step-label">We Review</div>
+            </div>
+            <div class="step">
+              <div class="step-number">3</div>
+              <div class="step-label">Match Therapist</div>
+            </div>
+            <div class="step">
+              <div class="step-number">4</div>
+              <div class="step-label">First Session</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ TABLE PATTERN ══════════════════ -->
+    <section class="ds-section" id="table">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Patterns</div>
+        <h2 class="ds-section-title">Table</h2>
+        <p class="ds-section-desc">For group schedules, pricing, and service comparisons.</p>
+      </div>
+
+      <div class="ds-preview">
+        <div class="ds-preview-canvas column" style="padding:var(--space-6);">
+          <div class="table-wrapper" style="width:100%;">
+            <table class="ds-table">
+              <thead>
+                <tr>
+                  <th>Group Programme</th>
+                  <th>Age</th>
+                  <th>Day</th>
+                  <th>Duration</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Cook &amp; Connect</strong></td>
+                  <td>6–12 yrs</td>
+                  <td>Saturday</td>
+                  <td>75 min</td>
+                  <td><span class="badge badge-green">Open</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Dance in Motion</strong></td>
+                  <td>5–10 yrs</td>
+                  <td>Saturday</td>
+                  <td>60 min</td>
+                  <td><span class="badge badge-green">Open</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Board Game Social Skills</strong></td>
+                  <td>7–12 yrs</td>
+                  <td>Saturday</td>
+                  <td>60 min</td>
+                  <td><span class="badge badge-peach">Waitlist</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Level Up (Teen)</strong></td>
+                  <td>13–17 yrs</td>
+                  <td>Saturday</td>
+                  <td>75 min</td>
+                  <td><span class="badge badge-blue">Enquire</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Minecraft Social Skills</strong></td>
+                  <td>8–14 yrs</td>
+                  <td>Online</td>
+                  <td>60 min</td>
+                  <td><span class="badge badge-green">Open</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ VOICE RULES ══════════════════ -->
+    <section class="ds-section" id="voice">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Brand</div>
+        <h2 class="ds-section-title">Voice Rules</h2>
+        <p class="ds-section-desc">These rules apply across every piece of content — social, email, web, or Claude artifacts.</p>
+      </div>
+
+      <div class="ds-preview">
+        <div class="ds-preview-canvas column" style="gap:var(--space-4); padding:var(--space-8);">
+
+          <div class="alert alert-success">
+            <span class="alert-icon">✅</span>
+            <div>
+              <div class="alert-title">Do write this</div>
+              "We partner with families so they don't have to parent alone. We believe parents are the best therapists for their children — and we want to upskill you to support your child beyond our clinic room."
+            </div>
+          </div>
+
+          <div class="alert alert-error">
+            <span class="alert-icon">🚫</span>
+            <div>
+              <div class="alert-title">Never write this</div>
+              "We are the best clinic. We are better than other clinics. We use an innovative approach in therapy." — No comparative claims. No superlatives. No fear.
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="ds-table">
+              <thead><tr><th>Rule</th><th>Why</th></tr></thead>
+              <tbody>
+                <tr><td>Australian English spelling (practise, colour, programme)</td><td>Consistent with BSP brand</td></tr>
+                <tr><td>Second person ("you") — speak directly to the patient</td><td>Lead with patient experience</td></tr>
+                <tr><td>Short sentences. No more than two lines before a break.</td><td>Readability on mobile</td></tr>
+                <tr><td>Lead with the patient's feeling, then the clinical detail</td><td>Empathy before expertise</td></tr>
+                <tr><td>Never use jargon without plain-English follow-up</td><td>Accessible to migrants &amp; carers</td></tr>
+                <tr><td>No fear, shame, or body negativity</td><td>Core BSP red line</td></tr>
+                <tr><td>Never post clinical outcome claims</td><td>Core BSP red line</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ BILINGUAL PATTERNS ══════════════════ -->
+    <section class="ds-section" id="bilingual">
+      <div class="ds-section-header">
+        <div class="ds-section-tag">Brand</div>
+        <h2 class="ds-section-title">Bilingual Patterns</h2>
+        <p class="ds-section-desc">BSP is unique in Melbourne for culturally responsive bilingual therapy. The design system reflects this.</p>
+      </div>
+
+      <div class="ds-preview">
+        <div class="ds-preview-canvas column" style="gap:var(--space-5); padding:var(--space-8);">
+
+          <div style="display:flex; gap:var(--space-3); flex-wrap:wrap;">
+            <span class="bilingual-chip">🌏 EN</span>
+            <span class="bilingual-chip">🌏 廣東話</span>
+            <span class="bilingual-chip">🌏 普通話</span>
+          </div>
+
+          <div class="divider-label"><span>language selector pattern</span></div>
+
+          <div style="display: flex; gap: var(--space-3);">
+            <div class="chip chip-selected">English</div>
+            <div class="chip">廣東話 Cantonese</div>
+            <div class="chip">普通話 Mandarin</div>
+          </div>
+
+          <div class="divider-label"><span>bilingual heading pattern</span></div>
+
+          <div>
+            <h2 style="font-family:var(--font-heading); font-size:var(--text-2xl); font-weight:700; color:var(--color-text-strong); margin-bottom:var(--space-2);">
+              Your child's voice matters
+              <span style="font-size:var(--text-xl); color:var(--bsp-muted); font-weight:400; margin-left:var(--space-3);">孩子的聲音很重要</span>
+            </h2>
+            <p style="color:var(--color-text-muted); font-size:var(--text-sm);">Lead in English, follow in Chinese. Use for headings only — not body copy.</p>
+          </div>
+
+          <div class="divider-label"><span>cultural value cards</span></div>
+
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-4); width:100%;">
+            <div class="card" style="text-align:center;">
+              <div class="card-body" style="padding:var(--space-5);">
+                <div style="font-size:2rem; margin-bottom:var(--space-3);">🎓</div>
+                <div style="font-family:var(--font-heading); font-weight:700; font-size:var(--text-base); color:var(--bsp-blue-dark); margin-bottom:4px;">Competence</div>
+                <div style="font-size:var(--text-xs); color:var(--color-text-muted);">Evidence-informed. Culturally rigorous.</div>
+              </div>
+            </div>
+            <div class="card" style="text-align:center;">
+              <div class="card-body" style="padding:var(--space-5);">
+                <div style="font-size:2rem; margin-bottom:var(--space-3);">🤝</div>
+                <div style="font-family:var(--font-heading); font-weight:700; font-size:var(--text-base); color:var(--bsp-green-dark); margin-bottom:4px;">Connection</div>
+                <div style="font-size:var(--text-xs); color:var(--color-text-muted);">Cultural understanding. Therapeutic trust.</div>
+              </div>
+            </div>
+            <div class="card" style="text-align:center;">
+              <div class="card-body" style="padding:var(--space-5);">
+                <div style="font-size:2rem; margin-bottom:var(--space-3);">👨‍👩‍👧</div>
+                <div style="font-family:var(--font-heading); font-weight:700; font-size:var(--text-base); color:var(--bsp-peach-dark); margin-bottom:4px;">Collaboration</div>
+                <div style="font-size:var(--text-xs); color:var(--color-text-muted);">Families, educators, community.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div style="margin-top:var(--space-20); padding-top:var(--space-8); border-top:1px solid var(--color-border); color:var(--color-text-muted); font-size:var(--text-xs); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-4);">
+      <div>
+        <strong style="color:var(--color-text-strong);">BSP Design System</strong> · Claude Edition v1.0
+        <br>Blackburn Speech &amp; Paediatric Therapy · blackburnslp.com.au
+      </div>
+      <div style="display:flex; gap:var(--space-3); flex-wrap:wrap;">
+        <span class="badge badge-charcoal">Logo Navy #000053</span>
+        <span class="badge badge-coral">Logo Coral #FF9B90</span>
+        <span class="badge badge-blue">Web Blue #6EC1E4</span>
+        <span class="badge badge-neutral">Outfit + DM Sans</span>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>
